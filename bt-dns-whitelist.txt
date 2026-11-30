@@ -1,0 +1,68 @@
+# BT/PT DNS 白名单（AdGuard Home 允许规则）
+# 用途：防止广告过滤列表（anti-AD / HaGeZi Anti-Piracy 等）误杀 BT tracker 与 PT 站域名
+# 用法：AdGuard Home → 过滤器 → 自定义过滤规则 → 添加订阅，粘贴本 raw 链接
+# 更新：2026-11-30
+# 注意：||domain^ 会同时匹配其所有子域；PT 站的 announce 子域（如 tracker.u2.dmhy.org）因此也被覆盖
+
+# ===== 公开 HTTP/HTTPS tracker =====
+@@||torrent.ubuntu.com^$important
+@@||tracker.dler.org^$important
+@@||tracker2.dler.org^$important
+@@||tracker.dler.com^$important
+@@||tracker.lilithraws.org^$important
+@@||tracker.gbitt.info^$important
+@@||tracker-udp.gbitt.info^$important
+@@||tracker.bittor.pw^$important
+@@||tracker.qu.ax^$important
+@@||tracker.ducks.party^$important
+@@||tracker.nyaa.vc^$important
+@@||tracker.t-rb.org^$important
+@@||tracker.tryhackx.org^$important
+@@||explodie.org^$important
+@@||1337.abcvg.info^$important
+@@||tracker.cyberia.is^$important
+@@||tracker.ipxp.nl^$important
+@@||tracker.openbittorrent.com^$important
+@@||tracker.publicbt.com^$important
+@@||open.acgnxtracker.com^$important
+@@||tracker.tamersunion.org^$important
+@@||bt1.archive.org^$important
+@@||bt2.archive.org^$important
+
+# ===== UDP tracker =====
+@@||tracker.opentrackr.org^$important
+@@||open.stealth.si^$important
+@@||open.demonii.com^$important
+@@||open.tracker.cl^$important
+@@||tracker.torrent.eu.org^$important
+@@||exodus.desync.com^$important
+
+# ===== DHT 引导节点 =====
+@@||router.bittorrent.com^$important
+@@||router.utorrent.com^$important
+@@||dht.libtorrent.org^$important
+@@||dht.transmissionbt.com^$important
+@@||dht.aelitis.com^$important
+
+# ===== 常见 PT 站（主域通配所有子域，含 announce 子域/动态子域） =====
+@@||hdhome.org^$important
+@@||ourbits.club^$important
+@@||u2.dmhy.org^$important
+@@||m-team.cc^$important
+@@||pterclub.com^$important
+@@||hdsky.me^$important
+@@||tjupt.org^$important
+@@||springsunday.net^$important
+@@||haidan.video^$important
+@@||byr.pt^$important
+@@||pt.sjtu.edu.cn^$important
+@@||sharkpt.net^$important
+@@||hdfans.org^$important
+@@||totheglory.im^$important
+@@||hdtime.org^$important
+@@||keepfrds.com^$important
+@@||hdcity.in^$important
+@@||ptba.org^$important
+@@||audiences.me^$important
+@@||iptorrents.com^$important
+@@||filelist.io^$important
