@@ -346,11 +346,6 @@
    "api": "https://aosikazy.com/api.php/provide/vod",
    "detail": "https://aosikazy.com"
   },
-  "1080zyku-com": {
-   "name": "·高清┃2K",
-   "api": "https://api.1080zyku.com/inc/apijson.php",
-   "detail": "https://api.1080zyku.com"
-  },
   "shayuapi-com": {
    "name": "沙鱼···采集",
    "api": "https://shayuapi.com/api.php/provide/vod/",
@@ -365,6 +360,21 @@
    "name": "无尽CC",
    "api": "https://api.wujinapi.cc/api.php/provide/vod",
    "detail": "https://api.wujinapi.cc"
+  },
+  "yayazy2-com": {
+   "name": "鸭鸭资源2",
+   "api": "https://yayazy2.com/api.php/provide/vod/at/xml",
+   "detail": "https://yayazy2.com"
+  },
+  "juliang-live": {
+   "name": "巨量资源网",
+   "api": "https://api.juliang.live/api/provide/vod/at/xml/",
+   "detail": "https://api.juliang.live"
+  },
+  "rycjapi-com": {
+   "name": "·如意资源",
+   "api": "https://cj.rycjapi.com/api.php/provide/vod",
+   "detail": "https://cj.rycjapi.com"
   }
  }
 }
