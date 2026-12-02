@@ -1,6 +1,6 @@
 # TVBox 源域名白名单 (AdGuard Home 过滤规则格式)
 # 自动生成: 每周抓取 tvbox.clbug.com/user.php, 仅保留公网存活的域名
-# 生成时间: 2026-12-02 18:27
+# 生成时间: 2026-12-02 20:16
 @@||kstore.vip^$important
 @@||nxog.top^$important
 @@||qzz.io^$important
@@ -158,3 +158,4 @@
 @@||zuidazy.me^$important
 @@||宝盒接口.top^$important
 @@||影视仓.com^$important
+@@||doubanio.com^$important
