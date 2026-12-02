@@ -1,0 +1,38 @@
+# TVBox 源域名白名单 (AdGuard Home 过滤规则格式)
+# 来源: tvbox.clbug.com/user.php 全部源 + TVBox desktop 内置采集站
+# 用法: AdGuard Home -> 过滤器 -> DNS允许列表 -> 添加自定义列表 -> 填此文件URL
+# 更新: 2026-12-02
+@@||goodiptv.club^$important
+@@||epg.pw^$important
+@@||api.staticj.top^$important
+@@||union-httpdns.gslb.yy.com^$important
+@@||bxtv.3a.ink^$important
+@@||live.metshop.top^$important
+@@||ixav-cse.avlyun.com^$important
+@@||api.maoyanapi.top^$important
+@@||caiji.maotaizy.cc^$important
+@@||caiji.moduapi.cc^$important
+@@||live.zbds.top^$important
+@@||nxog.top^$important
+@@||kstore.vip^$important
+@@||kstore.space^$important
+@@||kstore.dev^$important
+@@||xn--4kq62z5rby2qupq9ub.top^$important
+@@||550.3vcn.work^$important
+@@||700sjro44343.vicp.fun^$important
+@@||android.lushunming.qzz.io^$important
+@@||api.starlink.fan^$important
+@@||clun.top^$important
+@@||cnb.cool^$important
+@@||jinenge.us.kg^$important
+@@||link3.cc^$important
+@@||pz.v88.qzz.io^$important
+@@||qist.wyfc.qzz.io^$important
+@@||raw.liucn.cc^$important
+@@||tv.999888987.xyz^$important
+@@||xhztv.top^$important
+@@||xn--6orr3pi6g9uu.top^$important
+@@||xn--5mqx81b535a.com^$important
+@@||xn--ihqu10cn4c.xn--v4q818bf34b.cc^$important
+@@||xn--zq2ao005e.u.xn--dkw.xn--6qq986b3xl^$important
+@@||www.mayi520.org^$important
