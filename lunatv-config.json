@@ -375,6 +375,16 @@
    "name": "·如意资源",
    "api": "https://cj.rycjapi.com/api.php/provide/vod",
    "detail": "https://cj.rycjapi.com"
+  },
+  "1080zyku-com": {
+   "name": "·高清┃2K",
+   "api": "https://api.1080zyku.com/inc/apijson.php",
+   "detail": "https://api.1080zyku.com"
+  },
+  "xrbsp-com": {
+   "name": "水机···采集",
+   "api": "https://www.xrbsp.com/api/xml.php",
+   "detail": "https://www.xrbsp.com"
   }
  }
 }
