@@ -1,6 +1,16 @@
 {
  "cache_time": 7200,
  "api_site": {
+  "360zy.com": {
+   "name": "🍚玛丽┃秒播",
+   "api": "https://360zy.com/api.php/provide/vod",
+   "detail": "https://360zy.com"
+  },
+  "shandianzy.com": {
+   "name": "闪电资源",
+   "api": "https://shandianzy.com/api.php/provide/vod/at/xml",
+   "detail": "https://shandianzy.com"
+  },
   "tyyszy.com": {
    "name": "影视 · 天涯",
    "api": "http://tyyszy.com/api.php/provide/vod",
@@ -26,11 +36,6 @@
    "api": "http://api.okzyw.net/api.php/provide/vod/from/okm3u8/at/xml",
    "detail": "http://api.okzyw.net"
   },
-  "shandianzy.com": {
-   "name": "闪电资源",
-   "api": "https://shandianzy.com/api.php/provide/vod/at/xml",
-   "detail": "https://shandianzy.com"
-  },
   "afasu.com": {
    "name": "湿妹 · 采集",
    "api": "http://www.afasu.com/api/xml.php",
@@ -40,11 +45,6 @@
    "name": "牛牛影视",
    "api": "https://api.niuniuzy.me/api.php/provide/vod/from/nnm3u8/at/json",
    "detail": "https://api.niuniuzy.me"
-  },
-  "360zy.com": {
-   "name": "🍚玛丽┃秒播",
-   "api": "https://360zy.com/api.php/provide/vod",
-   "detail": "https://360zy.com"
   },
   "souavzy.vip": {
    "name": "AV · 采集",
@@ -345,6 +345,26 @@
    "name": "🔞-奥斯卡-",
    "api": "https://aosikazy.com/api.php/provide/vod",
    "detail": "https://aosikazy.com"
+  },
+  "1080zyku-com": {
+   "name": "·高清┃2K",
+   "api": "https://api.1080zyku.com/inc/apijson.php",
+   "detail": "https://api.1080zyku.com"
+  },
+  "shayuapi-com": {
+   "name": "沙鱼···采集",
+   "api": "https://shayuapi.com/api.php/provide/vod/",
+   "detail": "https://shayuapi.com"
+  },
+  "xoxowin86cisyap-com": {
+   "name": "暴风资源2",
+   "api": "http://bf.xoxowin86cisyap.com/api.php/provide/vod",
+   "detail": "http://bf.xoxowin86cisyap.com"
+  },
+  "wujinapi-cc": {
+   "name": "无尽CC",
+   "api": "https://api.wujinapi.cc/api.php/provide/vod",
+   "detail": "https://api.wujinapi.cc"
   }
  }
 }
