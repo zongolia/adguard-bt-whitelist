@@ -1,0 +1,76 @@
+name: data-sync
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: collect
+        run: |
+          python3 - <<'EOF'
+          import base64, re, urllib.request, concurrent.futures as cf
+
+          SOURCES = [
+              "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.txt",
+              "https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/v2ray.txt",
+              "https://raw.githubusercontent.com/aiboboxx/v2rayfree/main/v2",
+              "https://raw.githubusercontent.com/mfuu/v2ray/master/v2ray",
+              "https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml",
+              "https://raw.githubusercontent.com/vxiaov/free_proxies/main/clash_mixin.yaml",
+              "https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodesproxy.yaml",
+              "https://raw.githubusercontent.com/free18/v2ray/main/v2.txt",
+              "https://raw.githubusercontent.com/mksshare/mksshare.github.io/main/README.md",
+              "https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list_raw.txt",
+          ]
+
+          URI_RE = re.compile(
+              r'(?:vmess|vless|trojan|ss|ssr|hysteria2?|hy2|tuic)://[A-Za-z0-9+/=:#@&%.\[\]_?~\-]+')
+
+          def fetch(url):
+              try:
+                  req = urllib.request.Request(url, headers={'User-Agent': 'curl/8'})
+                  txt = urllib.request.urlopen(req, timeout=25).read().decode('utf-8', 'ignore')
+                  # base64 whole-document subscriptions
+                  if '://' not in txt and re.fullmatch(r'[A-Za-z0-9+/=\s]+', txt or ' '):
+                      try:
+                          txt = base64.b64decode(txt + '===').decode('utf-8', 'ignore')
+                      except Exception:
+                          pass
+                  return URI_RE.findall(txt)
+              except Exception:
+                  return []
+
+          pool = []
+          with cf.ThreadPoolExecutor(10) as ex:
+              for lst in ex.map(fetch, SOURCES):
+                  pool += lst
+          # dedupe, drop obviously-broken ones, cap size
+          seen, out = set(), []
+          for u in pool:
+              u = u.strip().rstrip('.')
+              body = u.split('://', 1)[1]
+              if len(body) < 20 or body in seen:
+                  continue
+              seen.add(body)
+              out.append(u)
+          out = out[:800]
+          blob = base64.b64encode('\n'.join(out).encode()).decode()
+          with open('sync/pool.b64', 'w') as f:
+              f.write(blob)
+          print('total', len(out))
+          EOF
+      - name: commit
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add sync/pool.b64
+          git diff --cached --quiet || git commit -m "update data"
+          git push
