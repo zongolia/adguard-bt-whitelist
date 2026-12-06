@@ -385,6 +385,11 @@
    "name": "水机···采集",
    "api": "https://www.xrbsp.com/api/xml.php",
    "detail": "https://www.xrbsp.com"
+  },
+  "ukuapi-com": {
+   "name": "影视·•·尤酷·直连·",
+   "api": "https://api.ukuapi.com/api.php/provide/vod/?ac=list",
+   "detail": "https://api.ukuapi.com"
   }
  }
 }
