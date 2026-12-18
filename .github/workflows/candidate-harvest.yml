@@ -1,0 +1,30 @@
+name: candidate-harvest
+# GitHub 宽松初筛: 收集全部公开上游的 CMS 源, 只剔真死源(云端出口测), 产出 candidate-sources.json
+# NAS 侧 top5_filter.py 读这份候选池, 按家庭网络(四川移动)做严格二次筛选(合规+真实播放+延迟+host去重)
+on:
+  schedule:
+    - cron: '30 20 * * 0'   # UTC 周日 20:30 = 北京周一 04:30 (NAS 主流程周一 04:47 错开)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: candidate-harvest
+  cancel-in-progress: true
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: harvest + loose test
+        run: python3 scripts/gh_harvest.py
+      - name: commit candidate-sources.json
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add candidate-sources.json
+          git diff --cached --quiet || git commit -m "update candidate-sources.json ($(python3 -c "import json;print(json.load(open('candidate-sources.json'))['total'])"))"
+          git push
