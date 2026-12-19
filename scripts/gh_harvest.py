@@ -24,6 +24,42 @@ UPSTREAMS = [
     'https://raw.githubusercontent.com/shijianus/moontv-source/main/config-tv.json',
     'https://raw.githubusercontent.com/shijianus/moontv-source/main/config-anime.json',
     'https://raw.githubusercontent.com/vodtv/api/main/LunaTV-config.json',
+    # === 20261219 扩上游: 多多益善 ===
+    'https://raw.githubusercontent.com/qianqikun/LunaTV-config/main/LunaTV-config.json',
+    'https://raw.githubusercontent.com/qianqikun/LunaTV-config/main/jin18.json',
+    'https://raw.githubusercontent.com/qianqikun/LunaTV-config/main/jingjian.json',
+    'https://raw.githubusercontent.com/tel9980/LunaTV-config/main/LunaTV-config.json',
+    'https://raw.githubusercontent.com/tel9980/LunaTV-config/main/jin18.json',
+    'https://raw.githubusercontent.com/tel9980/LunaTV-config/main/jingjian.json',
+    'https://raw.githubusercontent.com/kingiu/LunaTV-config/main/LunaTV-config.json',
+    'https://raw.githubusercontent.com/kingiu/LunaTV-config/main/jin18.json',
+    'https://raw.githubusercontent.com/AndreFamiglietti/LunaTV-config/main/LunaTV-config.json',
+    'https://raw.githubusercontent.com/AndreFamiglietti/LunaTV-config/main/jin18.json',
+    'https://raw.githubusercontent.com/ysl970/LunaTV-config/main/LunaTV-config.json',
+    'https://raw.githubusercontent.com/ysl970/LunaTV-config/main/jin18.json',
+    'https://raw.githubusercontent.com/lixu33011/LunaTV-config/main/LunaTV-config.json',
+    'https://raw.githubusercontent.com/lixu33011/LunaTV-config/main/jin18.json',
+    'https://raw.githubusercontent.com/laboratorys/LunaTV-Config/main/tv.json',
+    'https://raw.githubusercontent.com/snowyang228/lunatv-config/main/config.json',
+    'https://raw.githubusercontent.com/smallmain/moontv-aggr-config/main/full.json',
+    'https://raw.githubusercontent.com/smallmain/moontv-aggr-config/main/lite.json',
+    # TVBox sites 数组格式的源池
+    'https://raw.githubusercontent.com/zhw350442248/tvbox-source/main/tvbox-config-full.json',
+    'https://raw.githubusercontent.com/zhw350442248/tvbox-source/main/tvbox-config.json',
+    'https://raw.githubusercontent.com/xinyicang/xinyi-box/main/xinyi.json',
+    'https://raw.githubusercontent.com/HowKongFish/tvbox-json/main/merged.json',
+    'https://raw.githubusercontent.com/citfhw/tvbox/main/api.json',
+    'https://raw.githubusercontent.com/Zenglian990/tvbox/main/tv.json',
+    'https://raw.githubusercontent.com/allvinhsw/tvbox-vod/main/vod.json',
+    'https://raw.githubusercontent.com/allvinhsw/tvbox-vod/main/best.json',
+    'https://raw.githubusercontent.com/cyccdma-jim/cinema-config/main/config.json',
+    'https://raw.githubusercontent.com/cyccdma-jim/cinema-config/main/box_config.json',
+    'https://raw.githubusercontent.com/cyccdma-jim/cinema-config/main/sites_extra.json',
+    'https://raw.githubusercontent.com/allvinhsw/tvbox-vod/main/vod_all.json',
+    'https://raw.githubusercontent.com/allvinhsw/tvbox-vod/main/best_cn.json',
+    'https://raw.githubusercontent.com/allvinhsw/tvbox-vod/main/vod_best_full.json',
+    'https://raw.githubusercontent.com/allvinhsw/tvbox-vod/main/vod_best_m.json',
+    'https://raw.githubusercontent.com/allvinhsw/tvbox-vod/main/candidates.json',
 ]
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126 Safari/537.36'}
 CTX = ssl.create_default_context(); CTX.check_hostname = False; CTX.verify_mode = ssl.CERT_NONE
@@ -40,6 +76,7 @@ def http_get(url, timeout=20):
 
 
 def parse_sites(obj, sites):
+    """支持两种格式: LunaTV api_site(dict) 与 TVBox sites(list)。"""
     if not isinstance(obj, dict):
         return
     for k, s in (obj.get('api_site') or {}).items():
@@ -49,6 +86,19 @@ def parse_sites(obj, sites):
         if not api.startswith('http'):
             continue
         ent = sites.setdefault(api.rstrip('/'), {'api': api, 'name': s.get('name') or k, 'n': 0})
+        ent['n'] += 1
+    # TVBox sites: [{key,name,type,api,...}] —— 只有 type 0/1 且 api 像 CMS 的收
+    for s in (obj.get('sites') or []):
+        if not isinstance(s, dict):
+            continue
+        if s.get('type') not in (0, 1):
+            continue
+        api = str(s.get('api') or '').strip()
+        if not api.startswith('http'):
+            continue
+        if 'provide/vod' not in api and '.php' not in api and 'apijson' not in api and '/cjapi/' not in api:
+            continue
+        ent = sites.setdefault(api.rstrip('/'), {'api': api, 'name': s.get('name') or s.get('key') or '', 'n': 0})
         ent['n'] += 1
 
 
@@ -136,6 +186,11 @@ def main():
         res = [r for r in ex.map(lambda s: (test_api(s['api']), s), srcs) if r[0]]
     ok = [{'api': s['api'], 'name': s['name'], 'n': s['n'], 'ms': r['ms']} for r, s in res if r]
     log(f'宽松测速: 活 {len(ok)}/{len(srcs)}')
+    # 初筛就把明显成人源剔掉(名称关键词); NAS 侧 is_clean 还会做内容级过滤
+    ADULT = re.compile(r'🔞|色情|成人|三级|AV\b|福利|伦理|情色|妓|诱惑|巨乳|91麻豆|杏吧|淫|嫖|操|做爱|无码|有码|少妇|萝莉|绝世|AVZY|黄色')
+    before = len(ok)
+    ok = [s for s in ok if not ADULT.search(s['name'] or '')]
+    log(f'成人源(按名)剔除 {before - len(ok)}, 余 {len(ok)}')
     api_site = {}
     for s in sorted(ok, key=lambda x: (x['ms'], x['api'])):
         h = host(s['api'])
