@@ -1,0 +1,27 @@
+# 学术站点 DNS 放行白名单（AdGuard Home 允许规则）
+# 用途：防止 anti-AD / HaGeZi 等过滤列表误杀学术域名；配合 OpenClash DIRECT 规则使用
+# 订阅：AdGuard Home → 过滤器 → DNS 拦截列表 → 添加订阅，粘贴本 raw 链接
+# raw: https://cdn.jsdelivr.net/gh/zongolia/adguard-bt-whitelist@main/academic-whitelist.txt
+# 更新：2026-12-21
+# 分级：A=实证被机房IP风控(Cloudflare 403) B=川北医学院学术/VPN C=国内学术库
+# 注意：||domain^ 同时匹配所有子域
+
+# ===== A 级：实证被机房出口 IP 风控 =====
+@@||europepmc.org^$important
+@@||ebi.ac.uk^$important
+@@||ncbi.nlm.nih.gov^$important
+@@||nih.gov^$important
+
+# ===== B 级：川北医学院学术/图书馆/VPN =====
+@@||nsmc.edu.cn^$important
+
+# ===== C 级：国内学术站点 =====
+@@||cnki.net^$important
+@@||wanfangdata.com.cn^$important
+@@||cqvip.com^$important
+@@||duxiu.com^$important
+@@||chaoxing.com^$important
+@@||nlc.cn^$important
+@@||ssreader.com^$important
+
+# 不纳入 sci-hub.*（非合法渠道，直连无效）
