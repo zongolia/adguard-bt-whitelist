@@ -1,0 +1,26 @@
+# 学术站点直连规则片段 —— OpenClash / Clash.Meta (mihomo)
+# 用途：把被机房出口 IP 风控、但国内可直连的学术域名强制走 DIRECT
+# 用法：把下面 "- DOMAIN-SUFFIX..." 行整段粘贴到配置 rules: 列表靠前位置
+#      必须位于 MATCH 规则之前；建议紧邻 GEOIP / MATCH 之前插入。
+# 实证：机房出口 172.245.110.159 访问 europepmc.org = 403 (Cloudflare 风控)
+# 生成日期：2026-12-21
+
+# ===== A 级：实证被机房 IP 风控 =====
+- DOMAIN-SUFFIX,europepmc.org,DIRECT
+- DOMAIN-SUFFIX,ebi.ac.uk,DIRECT
+- DOMAIN-SUFFIX,ncbi.nlm.nih.gov,DIRECT
+- DOMAIN-SUFFIX,nih.gov,DIRECT
+
+# ===== B 级：川北医学院学术 / 图书馆 / VPN =====
+- DOMAIN-SUFFIX,nsmc.edu.cn,DIRECT
+
+# ===== C 级：建议直连的国内学术站点（未逐一实测被封，按需增删）=====
+- DOMAIN-SUFFIX,cnki.net,DIRECT
+- DOMAIN-SUFFIX,wanfangdata.com.cn,DIRECT
+- DOMAIN-SUFFIX,cqvip.com,DIRECT
+- DOMAIN-SUFFIX,duxiu.com,DIRECT
+- DOMAIN-SUFFIX,chaoxing.com,DIRECT
+- DOMAIN-SUFFIX,nlc.cn,DIRECT
+- DOMAIN-SUFFIX,ssreader.com,DIRECT
+
+# ===== 不纳入：sci-hub.* (非合法渠道，直连无效) =====
